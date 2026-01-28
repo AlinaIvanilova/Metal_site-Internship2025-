@@ -2,28 +2,231 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Металоконструкції | ФОП Чайка</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudModa | Металоконструкції</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<header>
-  <h1>Виробництво металевих конструкцій</h1>
-  <p>ФОП Чайка Сергій Васильович</p>
+
+<header class="hero">
+  <div class="hero-logo">
+    <img src="https://budmoda.com.ua/wp-content/uploads/2022/09/logo.svg"
+         alt="BudModa - металоконструкції"
+         class="logo">
+  </div>
+  <p>Надійні металоконструкції для будівництва та проєктів будь-якої складності</p>
+  <a href="#contact" class="btn">Замовити консультацію</a>
 </header>
 
-<section>
-  <h2>Послуги</h2>
-  <ul>
-    <li>Металеві каркаси</li>
-    <li>Навіси</li>
-    <li>Огородження</li>
+<section id="about">
+  <h2>Про компанію</h2>
+  <p>BudModa спеціалізується на виробництві металоконструкцій для будівельних та приватних проєктів. Ми поєднуємо сучасні технології та багаторічний досвід, щоб створювати міцні та надійні конструкції. Наша команда гарантує індивідуальний підхід і високу якість виконання кожного замовлення.</p>
+</section>
+
+<section id="services">
+  <h2>Наші послуги</h2>
+  <ul class="services-list">
+    <li>Металеві каркаси та конструкції</li>
+    <li>Навіси, огорожі та ворота</li>
+    <li>Індивідуальні проєкти під замовлення</li>
+    <li>Реставрація та модернізація металевих конструкцій</li>
   </ul>
 </section>
 
-<section>
-  <h2>Контакти</h2>
-  <p>м. Івано-Франківськ</p>
-  <p>Телефон: +38 XXX XXX XX XX</p>
+<section id="advantages">
+  <h2>Чому обирають нас</h2>
+  <ul class="advantages-list">
+    <li>Власне виробництво та контроль якості</li>
+    <li>Сучасне обладнання та технології</li>
+    <li>Індивідуальний підхід до кожного замовника</li>
+    <li>Швидке виконання замовлень та доставка</li>
+  </ul>
 </section>
+
+<section id="gallery">
+  <h2>Галерея робіт</h2>
+  <div class="slider">
+    <div class="slides">
+      <img src="/images/ВідкатніВорота.png" alt="Відкатні ворота BudModa">
+      <img src="/images/МеталевіПерила.png" alt="Металеві перила BudModa">
+      <img src="/images/СкляніПерегородки.png" alt="Скляні перегородки BudModa">
+      <img src="/images/Портфоліо.png" alt="Портфоліо робіт BudModa">
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Зв'яжіться з нами</h2>
+  <form id="contact-form" method="post">
+    <input type="text" name="name" placeholder="Ваше ім'я" required>
+    <input type="tel" name="phone" placeholder="Ваш телефон" required>
+    <button type="submit">Надіслати заявку</button>
+  </form>
+
+  <div class="contact-info">
+    <!-- Адреса та графік роботи -->
+    <div class="contact-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <div class="contact-details">
+        <strong>Наша адреса</strong>
+        <span>м. Івано-Франківськ, вул. Простора, 4</span>
+        <br>
+        <strong>Графік роботи:</strong>
+        <span>ПН-ПТ: 9:00 - 19:00</span>
+        <span>СБ: 10:00 - 14:00</span>
+        <span>НД: Вихідний</span>
+      </div>
+    </div>
+
+    <!-- Телефони -->
+    <div class="contact-item">
+      <i class="fas fa-phone-alt"></i>
+      <div class="contact-details">
+        <strong>Телефони:</strong>
+        <a href="tel:0681555414">068 1 555 414</a>
+        <a href="tel:0506555414">050 6 555 414</a>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+      <div class="contact-details">
+        <strong>Електронна пошта:</strong>
+        <a href="mailto:budmoda.if@gmail.com">budmoda.if@gmail.com</a>
+      </div>
+    </div>
+
+    <!-- Соціальні мережі -->
+    <div class="contact-item">
+      <i class="fas fa-users"></i>
+      <div class="contact-details">
+        <strong>Ми у соціальних мережах:</strong>
+        <div class="social-links">
+          <a href="https://www.facebook.com/budmodaif/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook"></i> Facebook
+          </a>
+          <a href="https://www.instagram.com/budmoda.if/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i> Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Секція з картою -->
+<section id="map">
+  <h2>Наше розташування</h2>
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2092.7232353861496!2d24.732053!3d48.909519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4730c3d8c9c6c6c9%3A0x6f6b8b0b0b0b0b0b!2z0LLRg9C70LjRhtGPINCV0YDQsdC-0YDRg9C90LAsIDQsINCY0LLQsNC90L7Qs9C-0YDQvtCz0LgsINCY0LLQsNC90L7Qs9C-0YDQvtCz0LAsINCY0LLQsNC90L7Qs9C-0YDQvtCz0Lg!5e0!3m2!1suk!2sua!4v1690900000000!5m2!1suk!2sua"
+      width="100%"
+      height="450"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Розташування BudModa на карті">
+    </iframe>
+  </div>
+</section>
+
+<!-- Модальне вікно для повідомлення -->
+<div id="success-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h3>Заявка успішно відправлена!</h3>
+    <p id="success-message">Дякуємо! Ми отримали вашу заявку та зв'яжемося з вами найближчим часом.</p>
+    <button class="modal-btn" id="close-modal">OK</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>Всі права захищено © 2026</p>
+</footer>
+
+<script src="/script.js"></script>
+<script>
+    // Плавна прокрутка для всіх посилань з якорями
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Обробка форми
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const form = this;
+        const formData = new FormData(form);
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+
+        // Змінюємо текст кнопки на час відправки
+        submitBtn.textContent = 'Відправка...';
+        submitBtn.disabled = true;
+
+        // Відправляємо дані через Fetch API
+        fetch('/send', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Показуємо повідомлення про успіх
+                    document.getElementById('success-message').textContent = data.message;
+                    document.getElementById('success-modal').style.display = 'flex';
+
+                    // Очищаємо форму
+                    form.reset();
+                }
+            })
+            .catch(error => {
+                console.error('Помилка:', error);
+                alert('Виникла помилка при відправці. Спробуйте ще раз.');
+            })
+            .finally(() => {
+                // Відновлюємо кнопку
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+            });
+    });
+
+    // Закриття модального вікна
+    document.getElementById('close-modal').addEventListener('click', function() {
+        document.getElementById('success-modal').style.display = 'none';
+    });
+
+    // Закриття модального вікна при кліку поза ним
+    document.getElementById('success-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.style.display = 'none';
+        }
+    });
+
+    // Закриття модального вікна клавішею ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.getElementById('success-modal').style.display = 'none';
+        }
+    });
+</script>
+
 </body>
 </html>
