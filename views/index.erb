@@ -2,28 +2,76 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Металоконструкції | ФОП Чайка</title>
+  <title>BudModa | Металоконструкції</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <h1>Виробництво металевих конструкцій</h1>
-  <p>ФОП Чайка Сергій Васильович</p>
+
+<header class="hero">
+  <h1>BudModa</h1>
+  <p>Надійні металоконструкції для будівництва та проєктів будь-якої складності</p>
+  <a href="#contact" class="btn">Замовити консультацію</a>
 </header>
 
-<section>
-  <h2>Послуги</h2>
-  <ul>
-    <li>Металеві каркаси</li>
-    <li>Навіси</li>
-    <li>Огородження</li>
+<section id="about">
+  <h2>Про компанію</h2>
+  <p>BudModa спеціалізується на виробництві металоконструкцій для будівельних та приватних проєктів. Ми поєднуємо сучасні технології та багаторічний досвід, щоб створювати міцні та надійні конструкції. Наша команда гарантує індивідуальний підхід і високу якість виконання кожного замовлення.</p>
+</section>
+
+<section id="services">
+  <h2>Наші послуги</h2>
+  <ul class="services-list">
+    <li>Металеві каркаси та конструкції</li>
+    <li>Навіси, огорожі та ворота</li>
+    <li>Індивідуальні проєкти під замовлення</li>
+    <li>Реставрація та модернізація металевих конструкцій</li>
   </ul>
 </section>
 
-<section>
-  <h2>Контакти</h2>
-  <p>м. Івано-Франківськ</p>
-  <p>Телефон: +38 XXX XXX XX XX</p>
+<section id="advantages">
+  <h2>Чому обирають нас</h2>
+  <ul class="advantages-list">
+    <li>Власне виробництво та контроль якості</li>
+    <li>Сучасне обладнання та технології</li>
+    <li>Індивідуальний підхід до кожного замовника</li>
+    <li>Швидке виконання замовлень та доставка</li>
+  </ul>
 </section>
+
+
+
+<section id="gallery">
+  <h2>Галерея робіт</h2>
+  <div class="slider">
+    <div class="slides">
+      <img src="/images/ВідкатніВорота.png" alt="Робота 1">
+      <img src="/images/МеталевіПерила.png" alt="Робота 2">
+      <img src="/images/СкляніПерегородки.png" alt="Робота 3">
+      <img src="/images/Портфоліо.png" alt="Робота 4">
+    </div>
+  </div>
+</section>>
+
+<section id="contact">
+  <h2>Зв’яжіться з нами</h2>
+  <form action="/send" method="post">
+    <input type="text" name="name" placeholder="Ваше ім'я" required>
+    <input type="tel" name="phone" placeholder="Ваш телефон" required>
+    <button type="submit">Відправити</button>
+  </form>
+  <p>Телефон: +38 XXX XXX XX XX</p>
+  <p>Адреса: Івано-Франківськ, вул. Степана Степанка, буд. 6</p>
+</section>
+
+<script src="/script.js"></script>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
 </body>
 </html>

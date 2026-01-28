@@ -3,19 +3,144 @@ body {
     margin: 0;
     padding: 0;
     background: #f5f5f5;
+    line-height: 1.6;
 }
 
-header {
-    background: #222;
+.hero {
+    background: #222 url('/images/hero-bg.jpg') no-repeat center/cover;
     color: white;
-    padding: 20px;
     text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin: 0;
+}
+
+.hero .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: #ff6600;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero .btn:hover {
+    background: #e65c00;
 }
 
 section {
-    padding: 20px;
-    margin: 10px auto;
-    max-width: 800px;
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
     background: white;
+    margin-bottom: 20px;
     border-radius: 10px;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.services-list, .advantages-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.services-list li, .advantages-list li {
+    background: #ff6600;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.gallery img {
+    width: 30%;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+input, button {
+    padding: 10px;
+    font-size: 1em;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #e65c00;
+}
+.gallery {
+    display: flex;           /* Включаємо флекс-контейнер */
+    flex-wrap: wrap;         /* Дозволяємо фото переноситись на новий рядок */
+    gap: 10px;               /* Відстань між фото */
+    justify-content: center; /* Центруємо фото по горизонталі */
+}
+
+.gallery img {
+    width: 300px;            /* Фіксована ширина фото */
+    height: 200px;           /* Фіксована висота фото */
+    object-fit: cover;       /* Обрізаємо фото по центру, зберігаючи пропорції */
+    border-radius: 5px;      /* Закруглення кутів для краси */
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);  /* Легке збільшення при наведенні */
+}
+.slider {
+    width: 600px;
+    height: 400px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    transition: transform 0.5s ease;
+    cursor: zoom-in;
+}
+
+.slides img:hover {
+    transform: scale(1.1);
 }
