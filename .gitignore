@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Ruby
+*.gem
+*.rbc
+.bundle
+vendor/bundle
+log/
+tmp/
+*.swp
+*.swo
+
+# RubyMine
+.idea/
+
+# Byebug
+.byebug_history
+
+# Node / JS (якщо будуть)
+node_modules/
