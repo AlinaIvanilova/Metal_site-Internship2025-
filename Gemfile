@@ -1,10 +1,7 @@
 source 'https://rubygems.org'
 
 gem 'sinatra'
-
 gem 'puma'
 gem 'rack'
-
-
-# bundle install
 gem "rackup", "~> 2.3"
+gem 'sinatra-contrib' # для перезавантаження коду в розробці

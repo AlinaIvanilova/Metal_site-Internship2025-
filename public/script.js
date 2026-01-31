@@ -66,3 +66,79 @@ document.addEventListener('keydown', (e) => {
         startSlider();
     }
 });
+
+// Плавна прокрутка для всіх посилань з якорями
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Обробка форми
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = this;
+    const formData = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.textContent;
+
+    // Змінюємо текст кнопки на час відправки
+    submitBtn.textContent = 'Відправка...';
+    submitBtn.disabled = true;
+
+    // Відправляємо дані через Fetch API
+    fetch('/send', {
+        method: 'POST',
+        body: new URLSearchParams(formData)
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Показуємо повідомлення про успіх
+                document.getElementById('success-message').textContent = data.message;
+                document.getElementById('success-modal').style.display = 'flex';
+
+                // Очищаємо форму
+                form.reset();
+            }
+        })
+        .catch(error => {
+            console.error('Помилка:', error);
+            alert('Виникла помилка при відправці. Спробуйте ще раз.');
+        })
+        .finally(() => {
+            // Відновлюємо кнопку
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+        });
+});
+
+// Закриття модального вікна
+document.getElementById('close-modal').addEventListener('click', function() {
+    document.getElementById('success-modal').style.display = 'none';
+});
+
+// Закриття модального вікна при кліку поза ним
+document.getElementById('success-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.style.display = 'none';
+    }
+});
+
+// Закриття модального вікна клавішею ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        document.getElementById('success-modal').style.display = 'none';
+    }
+});

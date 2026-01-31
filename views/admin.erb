@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель | BudModa</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="admin-container">
+  <div class="admin-header">
+    <h1><i class="fas fa-tachometer-alt"></i> Адмін-панель BudModa</h1>
+    <p>Управління замовленнями та заявками</p>
+    <a href="/" class="logout-btn" target="_blank">
+      <i class="fas fa-external-link-alt"></i> На сайт
+    </a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card stat-all">
+      <h3>Всього замовлень</h3>
+      <div class="stat-number"><%= @orders_count[:all] %></div>
+    </div>
+
+    <div class="stat-card stat-new">
+      <h3>Нові</h3>
+      <div class="stat-number"><%= @orders_count[:new] %></div>
+    </div>
+
+    <div class="stat-card stat-processing">
+      <h3>В обробці</h3>
+      <div class="stat-number"><%= @orders_count[:processing] %></div>
+    </div>
+
+    <div class="stat-card stat-completed">
+      <h3>Виконані</h3>
+      <div class="stat-number"><%= @orders_count[:completed] %></div>
+    </div>
+
+    <div class="stat-card stat-cancelled">
+      <h3>Скасовані</h3>
+      <div class="stat-number"><%= @orders_count[:cancelled] %></div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <strong>Фільтр за статусом:</strong>
+    <a href="/admin?status=all" class="filter-btn <%= 'active' if @status_filter == 'all' %>">
+      Всі (<%= @orders_count[:all] %>)
+    </a>
+    <a href="/admin?status=new" class="filter-btn <%= 'active' if @status_filter == 'new' %>">
+      Нові (<%= @orders_count[:new] %>)
+    </a>
+    <a href="/admin?status=processing" class="filter-btn <%= 'active' if @status_filter == 'processing' %>">
+      В обробці (<%= @orders_count[:processing] %>)
+    </a>
+    <a href="/admin?status=completed" class="filter-btn <%= 'active' if @status_filter == 'completed' %>">
+      Виконані (<%= @orders_count[:completed] %>)
+    </a>
+    <a href="/admin?status=cancelled" class="filter-btn <%= 'active' if @status_filter == 'cancelled' %>">
+      Скасовані (<%= @orders_count[:cancelled] %>)
+    </a>
+  </div>
+
+  <div class="orders-table">
+    <% if @orders.any? %>
+      <table>
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Час</th>
+          <th>Ім'я</th>
+          <th>Телефон</th>
+          <th>Статус</th>
+          <th>Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><span class="order-id">#<%= order['id'][-6..-1] %></span></td>
+            <td>
+              <%= Time.parse(order['created_at']).strftime('%d.%m.%Y %H:%M') %>
+            </td>
+            <td><strong><%= order['name'] %></strong></td>
+            <td>
+              <a href="tel:<%= order['phone'] %>">
+                <i class="fas fa-phone"></i> <%= order['phone'] %>
+              </a>
+            </td>
+            <td>
+                  <span class="status-badge status-<%= order['status'] %>">
+                    <%= case order['status']
+                        when 'new' then 'Новий'
+                        when 'processing' then 'В обробці'
+                        when 'completed' then 'Виконаний'
+                        when 'cancelled' then 'Скасований'
+                        else order['status']
+                        end %>
+                  </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <% if order['status'] == 'new' %>
+                  <form action="/admin/orders/<%= order['id'] %>/update" method="post" style="display: inline;">
+                    <input type="hidden" name="status" value="processing">
+                    <input type="hidden" name="status_filter" value="<%= @status_filter %>">
+                    <button type="submit" class="action-btn btn-process" title="Взяти в роботу">
+                      <i class="fas fa-play"></i>
+                    </button>
+                  </form>
+                <% end %>
+
+                <% if order['status'] == 'processing' %>
+                  <form action="/admin/orders/<%= order['id'] %>/update" method="post" style="display: inline;">
+                    <input type="hidden" name="status" value="completed">
+                    <input type="hidden" name="status_filter" value="<%= @status_filter %>">
+                    <button type="submit" class="action-btn btn-complete" title="Завершити">
+                      <i class="fas fa-check"></i>
+                    </button>
+                  </form>
+                <% end %>
+
+                <% unless order['status'] == 'cancelled' %>
+                  <form action="/admin/orders/<%= order['id'] %>/update" method="post" style="display: inline;">
+                    <input type="hidden" name="status" value="cancelled">
+                    <input type="hidden" name="status_filter" value="<%= @status_filter %>">
+                    <button type="submit" class="action-btn btn-cancel" title="Скасувати">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </form>
+                <% end %>
+
+                <button class="action-btn btn-view" title="Копіювати телефон" data-phone="<%= order['phone'] %>">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="no-orders">
+        <i class="fas fa-inbox fa-3x" style="margin-bottom: 20px; color: #bdc3c7;"></i>
+        <h3>Немає замовлень</h3>
+        <p>Заявки зі статусом "<%= case @status_filter
+                                   when 'all' then 'Всі'
+                                   when 'new' then 'Нові'
+                                   when 'processing' then 'В обробці'
+                                   when 'completed' then 'Виконані'
+                                   when 'cancelled' then 'Скасовані'
+                                   else @status_filter
+                                   end %>" відсутні</p>
+      </div>
+    <% end %>
+  </div>
+
+  <div style="margin-top: 30px; text-align: center; color: #7f8c8d; font-size: 0.9em;">
+    <p>Адмін-панель BudModa | Оновлено: <%= Time.now.strftime('%d.%m.%Y %H:%M:%S') %></p>
+    <p>Файл з даними: <code>orders.json</code> | Загальна кількість записів: <%= @orders_count[:all] %></p>
+  </div>
+</div>
+
+<script src="/admin.js"></script>
+</body>
+</html>
