@@ -1,5 +1,3 @@
-// Скрипт для адмін-панелі
-
 // Автоматичне оновлення сторінки кожні 60 секунд
 setTimeout(function() {
     window.location.reload();
@@ -21,7 +19,7 @@ document.querySelectorAll('form').forEach(form => {
     });
 });
 
-// Пошук за телефоном або іменем (додаємо пошукове поле)
+// Пошук за телефоном або іменем
 document.addEventListener('DOMContentLoaded', function() {
     const filters = document.querySelector('.filters');
     if (filters) {

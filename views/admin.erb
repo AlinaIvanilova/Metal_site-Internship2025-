@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Адмін-панель | BudModa</title>
-  <link rel="stylesheet" href="/style.css">
+  <!-- Базові стилі -->
+  <link rel="stylesheet" href="/base.css">
+  <!-- Стилі адмін-панелі -->
+  <link rel="stylesheet" href="/admin.css">
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -90,15 +94,15 @@
               </a>
             </td>
             <td>
-                  <span class="status-badge status-<%= order['status'] %>">
-                    <%= case order['status']
-                        when 'new' then 'Новий'
-                        when 'processing' then 'В обробці'
-                        when 'completed' then 'Виконаний'
-                        when 'cancelled' then 'Скасований'
-                        else order['status']
-                        end %>
-                  </span>
+              <span class="status-badge status-<%= order['status'] %>">
+                <%= case order['status']
+                    when 'new' then 'Новий'
+                    when 'processing' then 'В обробці'
+                    when 'completed' then 'Виконаний'
+                    when 'cancelled' then 'Скасований'
+                    else order['status']
+                    end %>
+              </span>
             </td>
             <td>
               <div class="action-buttons">

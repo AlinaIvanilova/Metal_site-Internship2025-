@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BudModa | Металоконструкції</title>
+  <title>BudModa - Натяжні стелі</title>
+  <!-- Базові стилі -->
+  <link rel="stylesheet" href="/base.css">
+  <!-- Стилі основного сайту -->
   <link rel="stylesheet" href="/style.css">
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -14,14 +18,44 @@
     <img src="https://budmoda.com.ua/wp-content/uploads/2022/09/logo.svg"
          alt="BudModa - металоконструкції"
          class="logo">
+    <div class="logo-badge">Сторінка заявок</div>
   </div>
+
   <p>Надійні металоконструкції для будівництва та проєктів будь-якої складності</p>
   <a href="#contact" class="btn">Замовити консультацію</a>
 </header>
 
+<section id="more-info">
+  <div class="info-card">
+    <div class="info-icon">
+      <i class="fas fa-info-circle"></i>
+    </div>
+    <div class="info-content">
+      <h3>Дізнайтесь більше про BudModa</h3>
+      <p>Ця сторінка спеціально створена для швидкого замовлення консультації. Для ознайомлення з повним спектром послуг, портфоліо робіт та детальною інформацією про компанію, відвідайте наш головний сайт.</p>
+      <div class="info-links">
+        <a href="https://budmoda.com.ua" class="info-btn primary" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-globe"></i> Головний сайт
+        </a>
+        <a href="https://budmoda.com.ua/portfolio/" class="info-btn secondary" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-images"></i> Портфоліо
+        </a>
+        <a href="https://budmoda.com.ua/services/" class="info-btn secondary" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-list-alt"></i> Послуги
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <h2>Про компанію</h2>
   <p>BudModa спеціалізується на виробництві металоконструкцій для будівельних та приватних проєктів. Ми поєднуємо сучасні технології та багаторічний досвід, щоб створювати міцні та надійні конструкції. Наша команда гарантує індивідуальний підхід і високу якість виконання кожного замовлення.</p>
+  <div class="about-link">
+    <a href="https://budmoda.com.ua/about/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-book-open"></i> Читати більше про компанію на головному сайті
+    </a>
+  </div>
 </section>
 
 <section id="services">
@@ -32,6 +66,11 @@
     <li>Індивідуальні проєкти під замовлення</li>
     <li>Реставрація та модернізація металевих конструкцій</li>
   </ul>
+  <div class="section-link">
+    <a href="https://budmoda.com.ua/services/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-arrow-right"></i> Всі послуги
+    </a>
+  </div>
 </section>
 
 <section id="advantages">
@@ -54,18 +93,30 @@
       <img src="/images/Портфоліо.png" alt="Портфоліо робіт BudModa">
     </div>
   </div>
+  <div class="gallery-link">
+    <a href="https://budmoda.com.ua/portfolio/" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-images"></i> Повне портфоліо робіт
+    </a>
+  </div>
 </section>
 
 <section id="contact">
   <h2>Зв'яжіться з нами</h2>
   <form id="contact-form" method="post">
-    <input type="text" name="name" placeholder="Ваше ім'я" required>
-    <input type="tel" name="phone" placeholder="Ваш телефон" required>
+    <input type="text" name="name" placeholder="Ваше ім'я*" required
+           title="Введіть ваше справжнє ім'я">
+
+    <input type="tel" name="phone" placeholder="Ваш телефон*" required
+           title="Введіть номер у форматі: 0XX XXX XX XX або +380 XX XXX XX XX">
+
+    <div class="phone-hint">
+      <small><i class="fas fa-info-circle"></i> Формат: 0XX XXX XX XX або +380 XX XXX XX XX</small>
+    </div>
+
     <button type="submit">Надіслати заявку</button>
   </form>
 
   <div class="contact-info">
-    <!-- Адреса та графік роботи -->
     <div class="contact-item">
       <i class="fas fa-map-marker-alt"></i>
       <div class="contact-details">
@@ -79,7 +130,6 @@
       </div>
     </div>
 
-    <!-- Телефони -->
     <div class="contact-item">
       <i class="fas fa-phone-alt"></i>
       <div class="contact-details">
@@ -89,7 +139,6 @@
       </div>
     </div>
 
-    <!-- Email -->
     <div class="contact-item">
       <i class="fas fa-envelope"></i>
       <div class="contact-details">
@@ -98,7 +147,6 @@
       </div>
     </div>
 
-    <!-- Соціальні мережі -->
     <div class="contact-item">
       <i class="fas fa-users"></i>
       <div class="contact-details">
@@ -110,13 +158,15 @@
           <a href="https://www.instagram.com/budmoda.if/" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-instagram"></i> Instagram
           </a>
+          <a href="https://budmoda.com.ua" target="_blank" rel="noopener noreferrer" class="website-link">
+            <i class="fas fa-globe"></i> Головний сайт
+          </a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Секція з картою -->
 <section id="map">
   <h2>Наше розташування</h2>
   <div class="map-container">
@@ -133,7 +183,6 @@
   </div>
 </section>
 
-<!-- Модальне вікно для повідомлення -->
 <div id="success-modal" class="modal">
   <div class="modal-content">
     <div class="modal-icon">
@@ -141,12 +190,28 @@
     </div>
     <h3>Заявка успішно відправлена!</h3>
     <p id="success-message">Дякуємо! Ми отримали вашу заявку та зв'яжемося з вами найближчим часом.</p>
+    <p class="modal-note">
+      <i class="fas fa-lightbulb"></i>
+      Дізнайтесь більше про наші роботи на
+      <a href="https://budmoda.com.ua" target="_blank">головному сайті</a>
+    </p>
     <button class="modal-btn" id="close-modal">OK</button>
   </div>
 </div>
 
 <footer class="site-footer">
-  <p>Всі права захищено © 2026</p>
+  <div class="footer-content">
+    <p>Всі права захищено © 2026</p>
+    <p class="site-note">Ця сторінка призначена для швидкого замовлення консультації.</p>
+    <div class="footer-links">
+      <a href="https://budmoda.com.ua" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-external-link-alt"></i> Головний сайт
+      </a>
+      <a href="https://budmoda.com.ua/privacy-policy/" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-shield-alt"></i> Політика конфіденційності
+      </a>
+    </div>
+  </div>
 </footer>
 
 <script src="/script.js"></script>
