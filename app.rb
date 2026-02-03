@@ -3,16 +3,24 @@ require 'sinatra/reloader' if development?
 require 'json'
 require 'time'
 require 'logger'
-require 'rack/protection'
+require 'securerandom' # Додай цей require
 
 # Конфігурація
 configure do
   set :public_folder, 'public'
   set :views, 'views'
+
+  # УВІМКНУТИ СЕСІЇ ПЕРШЕ!
+  enable :sessions
+  # Генеруємо випадковий ключ (мінімум 64 символи)
+  set :session_secret, ENV['SESSION_SECRET'] || SecureRandom.hex(32)
+
+  # Тепер можна використовувати захист
   use Rack::Protection::RemoteToken
   use Rack::Protection::SessionHijacking
 end
 
+# Решта твого коду залишається без змін...
 # Логер
 def logger
   @logger ||= Logger.new(STDOUT)

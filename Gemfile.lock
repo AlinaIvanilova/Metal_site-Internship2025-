@@ -2,6 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     base64 (0.3.0)
+    dotenv (3.1.8)
     logger (1.7.0)
     multi_json (1.19.1)
     mustermann (3.0.4)
@@ -39,6 +40,7 @@ PLATFORMS
   x64-mingw-ucrt
 
 DEPENDENCIES
+  dotenv
   puma
   rack
   rackup (~> 2.3)
